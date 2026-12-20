@@ -58,6 +58,9 @@ class SystemStatusManager:
 
     def _journal_callback(self, event):
         """Whenever a node is undrained, remove it from self._drained."""
+        if event is None:
+            LOGGER.warning("resource journal ended")
+            return
         undrained = set()
         try:
             if event.name == "undrain":
