@@ -67,6 +67,8 @@ def setup_cb(fh, t, msg, arg):
         payload["errstr"] = "setup RPC failed for test purposes"
     print(f"Responded to setup request with {payload}")
     fh.respond(msg, payload)
+    if args.setup_fail:
+        return
     fh.rpc(
         "job-manager.dws.prolog-remove",
         payload={"id": msg.payload["jobid"], "variables": {}, "rabbits": {}},
